@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Bank ATM - Cajero Automático Digital</title>
+    <meta name="description"
+        content="Sistema de cajero automático digital de Pokémon Bank - Depósitos, retiros, consultas y más">
+
+    <!-- Bootstrap 4.6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.0/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Pantalla de carga -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="pokeball-loader"></div>
+            <h3>Cargando Pokémon Bank...</h3>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <div class="hero-card">
+                            <div class="logo-container">
+                                <div class="pokeball-modern"></div>
+                                <h1 class="hero-title">Pokémon Bank</h1>
+                                <p class="hero-subtitle">Cajero Automático Digital</p>
+                            </div>
+                            <div class="hero-description">
+                                <h2 class="welcome-text">¡Bienvenido al futuro bancario!</h2>
+                                <p class="lead">Realiza todas tus transacciones de forma segura y sencilla con nuestro
+                                    sistema ATM de última generación.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 text-center mb-5">
+                        <h3 class="section-title">¿Qué puedes hacer hoy?</h3>
+                        <p class="section-subtitle">Todas las funciones que necesitas en un solo lugar</p>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Depósito -->
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="feature-icon deposit-icon">
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                            <h4 class="feature-title">Depósito</h4>
+                            <p class="feature-description">Deposita dinero en efectivo o cheques de forma rápida y
+                                segura a cualquier hora del día.</p>
+                            <div class="feature-badge success-badge">Disponible 24/7</div>
+                        </div>
+                    </div>
+
+                    <!-- Retiro -->
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                            <div class="feature-icon withdrawal-icon">
+                                <i class="fas fa-minus-circle"></i>
+                            </div>
+                            <h4 class="feature-title">Retiro de Efectivo</h4>
+                            <p class="feature-description">Retira dinero de tu cuenta con total seguridad usando tu PIN
+                                personal.</p>
+                            <div class="feature-badge info-badge">Sin comisiones</div>
+                        </div>
+                    </div>
+
+                    <!-- Consulta de Saldo -->
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                            <div class="feature-icon balance-icon">
+                                <i class="fas fa-search-dollar"></i>
+                            </div>
+                            <h4 class="feature-title">Consulta de Saldo</h4>
+                            <p class="feature-description">Verifica el saldo disponible en tu cuenta y el último
+                                movimiento realizado.</p>
+                            <div class="feature-badge primary-badge">Instantáneo</div>
+                        </div>
+                    </div>
+
+                    <!-- Pago de Servicios -->
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                            <div class="feature-icon payment-icon">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                            </div>
+                            <h4 class="feature-title">Pago de Servicios</h4>
+                            <p class="feature-description">Paga tus servicios de luz, agua, internet y telefonía
+                                directamente desde el ATM.</p>
+                            <div class="feature-badge warning-badge">Multi-servicio</div>
+                        </div>
+                    </div>
+
+                    <!-- Historial -->
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+                            <div class="feature-icon history-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <h4 class="feature-title">Historial</h4>
+                            <p class="feature-description">Revisa todas tus transacciones anteriores con filtros
+                                avanzados y opciones de exportación.</p>
+                            <div class="feature-badge secondary-badge">Detallado</div>
+                        </div>
+                    </div>
+
+                    <!-- Reportes -->
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="feature-card" data-aos="fade-up" data-aos-delay="600">
+                            <div class="feature-icon reports-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <h4 class="feature-title">Reportes y Gráficos</h4>
+                            <p class="feature-description">Analiza tus patrones de gasto con gráficos interactivos y
+                                reportes detallados.</p>
+                            <div class="feature-badge accent-badge">Smart Analytics</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <div class="cta-card">
+                            <div class="cta-content">
+                                <h3 class="cta-title">¿Listo para comenzar?</h3>
+                                <p class="cta-description">Accede a tu cuenta con tu PIN de 4 dígitos y disfruta de
+                                    todas nuestras funciones.</p>
+
+                                <div class="cta-buttons">
+                                    <a href="login.html" class="btn btn-primary-custom btn-lg" id="access-atm-btn">
+                                        <i class="fas fa-sign-in-alt me-2"></i>
+                                        Acceder al ATM
+                                    </a>
+                                    <button class="btn btn-outline-light btn-lg ml-3" id="demo-btn">
+                                        <i class="fas fa-play me-2"></i>
+                                        Ver Demo
+                                    </button>
+                                </div>
+
+                                <div class="security-badges mt-4">
+                                    <div class="security-badge">
+                                        <i class="fas fa-shield-alt"></i>
+                                        <span>Seguridad Bancaria</span>
+                                    </div>
+                                    <div class="security-badge">
+                                        <i class="fas fa-lock"></i>
+                                        <span>Encriptación SSL</span>
+                                    </div>
+                                    <div class="security-badge">
+                                        <i class="fas fa-user-shield"></i>
+                                        <span>PIN Protegido</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="footer-brand">
+                        <div class="pokeball-mini"></div>
+                        <span>Pokémon Bank ATM</span>
+                    </div>
+                    <p class="footer-text">Sistema de cajero automático digital seguro y confiable.</p>
+                </div>
+                <div class="col-md-6 text-md-right">
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Términos de Uso</a>
+                        <a href="#" class="footer-link">Política de Privacidad</a>
+                        <a href="#" class="footer-link">Soporte</a>
+                    </div>
+                    <p class="footer-copyright">© 2025 Pokémon Bank. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.0/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

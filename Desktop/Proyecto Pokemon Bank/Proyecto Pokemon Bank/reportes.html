@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Pokémon Bank ATM</title>
+  <meta name="description"
+        content="Sistema de cajero automático digital de Pokémon Bank - Depósitos, retiros, consultas y más">
+
+    <!-- Bootstrap 4.6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.0/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="css/styles.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .section-description {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 1.2rem;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .features-section {
+      margin-bottom: 2rem; /* menos espacio entre secciones */
+    }
+    canvas {
+      margin-bottom: 1rem; /* reduce el espacio entre gráficas y tabla */
+    }
+  </style>
+</head>
+<body>
+  <main class="atm-screen">
+
+    <br>
+    <h2 class="section-title text-gradient-primary" style="text-align: center; margin-top:1rem;">
+      Estadísticas de Transacciones
+    </h2>
+    <p class="section-description">
+      Aquí puedes visualizar un resumen gráfico de tus operaciones realizadas en el cajero automático.
+      Este panel te muestra la cantidad de depósitos, retiros y pagos efectuados, lo que te ayuda a llevar un mejor control de tus finanzas.
+    </p>
+    
+    <!-- Sección de Gráficas -->
+    <section class="features-section">
+      <div class="Graficas">
+        <canvas id="chartDepositos"></canvas>
+      </div>
+    </section>
+
+    <!-- Sección de Detalle -->
+    <section class="features-section">
+      <div class="Detalle">
+        <h2 class="section-title text-gradient-primary" style="text-align: center;">Detalle de Transacciones</h2>
+        <p class="section-description">
+          En esta tabla se muestran tus movimientos más recientes con fecha, tipo y monto.
+          Desde aquí puedes acceder a las opciones de cada acción para continuar con nuevas operaciones.
+        </p>
+        <table class="transaction-table">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Tipo</th>
+              <th>Monto</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="transactionBody">
+            <!-- Se rellena dinámicamente con JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ==============================
+    // Gráfica con Chart.js
+    // ==============================
+    const ctx1 = document.getElementById('chartDepositos');
+    new Chart(ctx1, {
+      type: 'bar',
+      data: {
+        labels: ['Depósitos', 'Retiros', 'Pagos'],
+        datasets: [{
+          label: 'Transacciones',
+          data: [2, 4, 3],
+          backgroundColor: 'rgba(99, 102, 241, 0.6)'
+        }]
+      },
+      options: {
+        plugins: {
+          legend: { position: 'top' }
+        }
+      }
+    });
+
+    // ==============================
+    // Transacciones (simulación)
+    // ==============================
+    const transactions = [
+      { fecha: '2025-09-20', tipo: 'Depósito', monto: '$200', link: 'deposito.html' },
+      { fecha: '2025-09-19', tipo: 'Retiros', monto: '$100', link: 'retiro.html' },
+      { fecha: '2025-09-18', tipo: 'Pago', monto: '$50', link: 'pago.html' },
+    ];
+
+    const tbody = document.getElementById('transactionBody');
+    transactions.forEach(t => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${t.fecha}</td>
+        <td>${t.tipo}</td>
+        <td>${t.monto}</td>
+        <td><a href="${t.link}" class="btn-primary-custom">Ir</a></td>
+      `;
+      tbody.appendChild(row);
+    });
+  </script>
+
+  <br>
+
+  <footer class="main-footer">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="footer-brand">
+                        <div class="pokeball-mini"></div>
+                        <span>Pokémon Bank ATM</span>
+                    </div>
+                    <p class="footer-text">Sistema de cajero automático digital seguro y confiable.</p>
+                </div>
+                <div class="col-md-6 text-md-right">
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Términos de Uso</a>
+                        <a href="#" class="footer-link">Política de Privacidad</a>
+                        <a href="#" class="footer-link">Soporte</a>
+                    </div>
+                    <p class="footer-copyright">© 2025 Pokémon Bank. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
